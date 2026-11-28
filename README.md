@@ -41,8 +41,9 @@ Capturas reais do navegador, feitas a partir das páginas publicadas em `web/` (
 
 | Tela | Arquivo |
 |---|---|
-| Observatório (página inicial) | ![Observatório](docs/screenshots/openlux-2.0/01_observatorio_desktop.png) |
-| Observatório, celular | ![Observatório celular](docs/screenshots/openlux-2.0/02_observatorio_celular.png) |
+| Página inicial (poluição luminosa) | ![Página inicial](docs/screenshots/openlux-2.0/15_inicial_desktop.png) |
+| Página municipal: mapa interativo (Niterói) | ![Mapa municipal](docs/screenshots/openlux-2.0/16_municipio_mapa_interativo_niteroi.png) |
+| Observatório ambiental: áreas urbanizadas e UCs | ![Ambiental](docs/screenshots/openlux-2.0/17_ambiental_urbanizadas_ucs.png) |
 | Explorador estadual | ![Explorador](docs/screenshots/openlux-2.0/03_explorador_estadual.png) |
 | Mapa de pixels (zoom no Rio) | ![Pixels](docs/screenshots/openlux-2.0/04_explorador_pixels_rio.png) |
 | Gaveta de camadas | ![Gaveta](docs/screenshots/openlux-2.0/05_explorador_gaveta.png) |
@@ -52,21 +53,19 @@ Capturas reais do navegador, feitas a partir das páginas publicadas em `web/` (
 | Página municipal (Niterói) | ![Município](docs/screenshots/openlux-2.0/09_pagina_municipal_niteroi.png) |
 | Explorador em celular (390 px) | ![Explorador celular](docs/screenshots/openlux-2.0/14_explorador_celular.png) |
 | Relatório municipal em PDF (Niterói) | ![PDF](docs/screenshots/openlux-2.0/13_relatorio_municipal_niteroi.png) |
-| Observatório ambiental | ![Ambiental](docs/screenshots/openlux-2.0/10_observatorio_ambiental.png) |
 | Dados abertos | ![Dados](docs/screenshots/openlux-2.0/11_dados_abertos.png) |
 | Metodologia | ![Metodologia](docs/screenshots/openlux-2.0/12_metodologia.png) |
 
-As capturas antigas, de uma versão anterior da interface, foram removidas.
+As capturas 01 a 13 mostram a interface anterior à reconstrução de novembro de 2026 e ficam como registro; as capturas 15 a 17 foram feitas em 2026-11-28 a partir da versão atual.
 
 ### O que o 2.0 acrescenta
 
-- **Observatório:** indicadores estaduais, evolução anual NOAA-20 com S-NPP, mapa dos 92 municípios, rankings e variação 2018→2025.
-- **Explorador:** mapa de pixels, camadas, cartão municipal e animação, com o sensor escolhido pela URL.
-- **Lente de comparação (explorador):** dois anos lado a lado, com controle deslizante e parâmetros na URL.
+- **Página inicial:** explica poluição luminosa em linguagem simples: o que é, as três formas (brilho do céu, luz intrusiva e ofuscamento), o que o satélite mede e o que não mede, com contagem por classe de luz e média estadual por ano, a partir dos dados publicados.
+- **Mapas interativos em todas as páginas de análise:** zoom, arrastar e consulta de valores. O explorador traz a lente entre dois anos e o mapa-base OpenStreetMap, desligado por padrão. As 92 páginas municipais mostram o município destacado com os vizinhos clicáveis; o observatório ambiental mostra áreas urbanizadas e unidades de conservação; o laboratório mostra o mapa de diferenças 2018→2025.
 - **Laboratório:** até três municípios, percentis entre municípios, distribuição estadual e tendências com p-valor.
-- **Observatório ambiental:** mostra o estado de cada camada e licença. A análise exploratória de áreas protegidas foi feita, mas **não está publicada**: aguarda revisão, e é associação espacial, não causa.
+- **Observatório ambiental:** mostra o estado de cada camada e sua licença. Áreas urbanizadas (IBGE 2019) e unidades de conservação (CNUC 2025-08, com nomes conferidos no relatório oficial) estão publicadas como derivados; a cobertura do solo do estado (MapBiomas, Coleção 11) aparece como estatística. A hidrografia, as áreas costeiras e as unidades estaduais do INEA continuam bloqueadas, com motivos registrados. A associação entre luz e áreas protegidas é exploratória, não causal.
 - **Municípios:** página individual dos 92 municípios e relatório em PDF, gerados a partir dos dados publicados.
-- **Dados abertos:** catálogo com SHA-256 de cada arquivo, GeoPackage dos limites municipais e percentis P75, P90 e P95.
+- **Dados abertos e metodologia:** catálogo com SHA-256 de cada arquivo e licença, GeoPackage dos limites municipais, e um mapa de localização em cada página.
 
 ## 3. Pergunta de pesquisa
 
