@@ -404,3 +404,10 @@ Esta seção resume o que está em `main` e o que depende de terceiros ou do res
 2. Validação em campo: quem executa as medições e quando.
 3. Zenodo: quando publicar a versão 2.0, e com que metadados.
 4. NOAA-21 (VJ246A4): incluir neste 2.0 ou deixar como proposta futura.
+
+### Atualização de 2026-11-28
+
+- **INEA:** a nova tentativa agendada para 28/11/2026, 13:55 UTC, falhou. Os hosts `www.inea.rj.gov.br`, `geoportal.inea.rj.gov.br` e `dadosabertos.inea.rj.gov.br` continuam sem conexão (HTTP 000). Não reagendado automaticamente; decisão do responsável.
+- **README:** atualizado com a página inicial atual, os mapas interativos e o estado das camadas. Capturas 15 a 17 feitas em 2026-11-28 a partir da versão atual.
+- **Hidrografia:** continua bloqueada. Os metadados da BHO da ANA retornam 403 ao acesso automatizado; a licença não foi verificada.
+- **MapBiomas em mapa:** continua bloqueado. O download de GeoTIFF segue suspenso no site do MapBiomas.
