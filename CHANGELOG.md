@@ -6,6 +6,25 @@ Formato: versões em ordem cronológica inversa. Datas no formato AAAA-MM-DD.
 
 Reconstrução do front-end a partir do protótipo aprovado (`docs/referencia/`). A versão anterior do front-end foi removida no commit `7d31fb0`; as entradas abaixo descrevem o estado atual.
 
+### Adicionado (2026-11-26 a 2026-11-30)
+- Página inicial didática sobre poluição luminosa (PR #46): o que é, três formas, o que o VIIRS mede e não mede, distribuição por classe e média estadual por ano, a partir de `indicators_noaa20.json`.
+- Mapas interativos (Leaflet) nas páginas de análise: 92 páginas municipais com vizinhos clicáveis (PR #46); áreas urbanizadas IBGE 2019 com fração urbana (PR #47); mapa de diferenças do laboratório (PR #48); mapa de localização em metodologia e dados abertos (PR #49).
+- Mapa-base OpenStreetMap opcional no explorador, desligado por padrão (PR #45).
+- Textos "como ler" nas páginas de explorador, laboratório, dados, metodologia, qualidade e ambiental (PR #50).
+- Unidades de conservação do RJ (CNUC 2025-08) como camada com nomes conferidos no relatório oficial, para quatro UCs (PR #51, #54).
+- Cobertura do solo do estado, MapBiomas Coleção 11, 1985–2025, como estatística do estado; mapa municipal indisponível (PR #52).
+- Citação do NOAA-20 (VJ146A4, DOI 10.5067/VIIRS/VJ146A4.002) em `dados.html` e `CITATION.cff` (PR #58).
+- Documentação do sensor usado por cada elemento da interface, plano mestre seção 17 (PR #59).
+- Diagnóstico da Fase 1 e verificação pós-publicação, planos mestres seções 15 e 18 (PR #57, #61).
+
+### Corrigido (2026-11-26 a 2026-11-30)
+- Explorador no celular: cartão municipal fechado não amplia mais a rolagem horizontal (PR #60).
+- Texto do INEA na página ambiental corrigido: a última tentativa falhou e não há novo agendamento (PR #57).
+
+### Removido (2026-11-26 a 2026-11-30)
+- `web/js/prototipo.js` e `web/js/observatorio.js`, sem uso desde a nova página inicial (PR #53).
+- Página inicial de observatório com mapa, KPIs e ranking, substituída pela página didática (PR #46).
+
 ### Adicionado
 - Página inicial (Observatório): mapa dos 92 municípios em tela cheia e, abaixo, indicadores estaduais, evolução NOAA-20 com S-NPP tracejado, maiores e menores médias, distribuição municipal, variação 2018→2025, pixels iluminados, ranking com busca (`web/index.html`, `web/js/observatorio.js`).
 - Lente por pixel no explorador: com a camada de pixels ligada, mostra as classes do ano da lente.
