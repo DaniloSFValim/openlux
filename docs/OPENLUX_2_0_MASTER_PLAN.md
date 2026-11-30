@@ -422,3 +422,29 @@ Esta seção resume o que está em `main` e o que depende de terceiros ou do res
 | Harmonização de sensores (documentação por indicador) | NÃO INICIADO | Próximo item, depende de revisão do quadro de indicadores |
 
 Os DOIs existentes (versão 0.1.0 e concept) não foram alterados.
+
+## 17. Harmonização de sensores: qual sensor alimenta cada elemento (2026-11-30)
+
+Levantamento feito no código e nas páginas publicadas. Não há harmonização estatística entre S-NPP e NOAA-20: as duas séries são exibidas lado a lado, e a comparabilidade não foi demonstrada (ver seção 16 sobre o rephasing de 2024 e a seção 13 de METHODOLOGY.md sobre o ruído do S-NPP a partir de 2022).
+
+| Elemento | Sensor padrão | Outro sensor disponível | Fonte no código | Observação |
+|---|---|---|---|---|
+| Página inicial (distribuição por classe e média estadual) | NOAA-20 | — | `web/js/inicio.js` lê `indicators_noaa20.json` | Só NOAA-20 |
+| Explorador: mapa municipal por ano | NOAA-20 | S-NPP com `?s=snpp` | `web/js/explorador.js` (`sk = noaa20` por padrão) | Trocar o sensor recarrega a página |
+| Explorador: mapa de pixels | NOAA-20 | S-NPP | `web/data/pixels/noaa20/`, `pixels/snpp/` | Aviso de ruído do S-NPP a partir de 2022 |
+| Explorador: percentis dos pixels | NOAA-20 | S-NPP | `openlux_percentis_pixels_{noaa20,snpp}.csv` | Por sensor |
+| Laboratório: indicadores e comparações | NOAA-20 | S-NPP com `?s=snpp` | `web/js/laboratorio.js` (`sensor = noaa20`) | Tendência por pixel e contagem de pixels só para NOAA-20 |
+| Laboratório: mapa de diferenças 2018→2025 | NOAA-20 | — | `indicators_noaa20.json` (`trends`) | Só NOAA-20 |
+| Páginas municipais: indicadores e PDF | NOAA-20 | — | `scripts/build_web_municipios.py` | Ano mais recente e distribuição de pixels do NOAA-20 |
+| Páginas municipais: série histórica | NOAA-20 (sólido, 2018–2025) | S-NPP (tracejado, 2012–2025) | `build_web_municipios.py`, legenda da série | Exibidas juntas, sem harmonização; aviso de ruído do S-NPP |
+| Observatório ambiental: áreas urbanizadas e fração urbana | IBGE 2019 (não é sensor) | — | `web/js/ambiental.js` | Sem dado de sensor |
+| Observatório ambiental: análise UC × radiância | NOAA-20, 2025 | — | `docs/ANALISE_AMBIENTAL_EXPLORATORIA.md` | Resultados exploratórios, não publicados como indicador oficial |
+| Metodologia e dados: mapa de localização | NOAA-20 | — | `web/js/mapa-estado.js` | Só NOAA-20 |
+| Cobertura do solo (MapBiomas) | não aplicável | — | `openlux_cobertura_rj_mapbiomas_col11.csv` | Não é sensor de radiância |
+
+### Pontos abertos da harmonização
+
+1. Não há teste estatístico de comparabilidade entre sensores no período 2018–2025. O arquivo `sensor_comparison` descreve diferenças, mas não é uma harmonização.
+2. A série S-NPP de 2012–2025 e a série NOAA-20 de 2018–2025 se sobrepõem em 2018–2025. Essa sobreposição é o material natural para uma comparação formal, a ser feita antes de qualquer afirmação sobre continuidade.
+3. Enquanto o rephasing de 2024 não for analisado (seção 16), não se deve afirmar comparabilidade temporal do NOAA-20 em 2024.
+4. A página inicial e o laboratório não misturam sensores. As páginas municipais misturam apenas na mesma figura, com aviso.
