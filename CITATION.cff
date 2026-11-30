@@ -36,3 +36,20 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24510754
     description: "Concept DOI do projeto (todas as versões)"
+references:
+  - type: data
+    title: "VIIRS/JPSS1 Lunar BRDF-Adjusted Nighttime Lights Yearly L3 Global 15 arc second Linear Lat Lon Grid (VJ146A4, versão 002)"
+    authors:
+      - name: "VIIRS Land SIPS Processing Group"
+    publisher:
+      name: "NASA LAADS DAAC"
+    doi: "10.5067/VIIRS/VJ146A4.002"
+    url: "https://doi.org/10.5067/VIIRS/VJ146A4.002"
+  - type: data
+    title: "VIIRS/NPP Lunar BRDF-Adjusted Nighttime Lights Yearly L3 Global 15 arc second Linear Lat Lon Grid (VNP46A4, versão 002)"
+    authors:
+      - name: "VIIRS Land SIPS Processing Group"
+    publisher:
+      name: "NASA LAADS DAAC"
+    doi: "10.5067/VIIRS/VNP46A4.002"
+    url: "https://doi.org/10.5067/VIIRS/VNP46A4.002"

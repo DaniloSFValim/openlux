@@ -411,3 +411,14 @@ Esta seção resume o que está em `main` e o que depende de terceiros ou do res
 - **README:** atualizado com a página inicial atual, os mapas interativos e o estado das camadas. Capturas 15 a 17 feitas em 2026-11-28 a partir da versão atual.
 - **Hidrografia:** continua bloqueada. Os metadados da BHO da ANA retornam 403 ao acesso automatizado; a licença não foi verificada.
 - **MapBiomas em mapa:** continua bloqueado. O download de GeoTIFF segue suspenso no site do MapBiomas.
+
+## 16. Fase 2 do plano de remodelação (2026-11-30)
+
+| Item | Estado | Evidência |
+|---|---|---|
+| Rephasing NOAA-20 (março–abril de 2024) | BLOQUEADO | Os compostos mensais locais (VJ146A3) cobrem só 2021–2023. Os de 2024 estão no LAADS, mas o download exige o token Earthdata do usuário, que não foi salvo nesta sessão. Sem os dados, não há análise. Não foi publicada nenhuma conclusão |
+| Metadados (`metadata.json`) | CONCLUÍDO (verificado) | O arquivo descreve só os produtos S-NPP (título, cobertura 2012–2025 e commit `2889bb9` são coerentes com esse escopo). A inconsistência estava na citação, não no arquivo. Não alterado |
+| Citação do NOAA-20 | CONCLUÍDO | DOI `10.5067/VIIRS/VJ146A4.002`, obtido nos metadados do próprio arquivo VJ146A4 local (`identifier_product_doi`). Incluído em `web/dados.html` (bloco separado; o bloco do S-NPP permanece) e em `CITATION.cff` (references) |
+| Harmonização de sensores (documentação por indicador) | NÃO INICIADO | Próximo item, depende de revisão do quadro de indicadores |
+
+Os DOIs existentes (versão 0.1.0 e concept) não foram alterados.
