@@ -34,6 +34,8 @@ body.gaveta-fechada .abrir-gaveta { display: block; }
 
 /* cartão municipal */
 .explorador .cartao { top: 110px; right: 20px; max-height: calc(100vh - 210px); overflow-y: auto; z-index: 900; }
+/* cartão fechado sai do fluxo: deslocado para fora da tela ele ampliava a área de rolagem do documento (ex.: 824 px em 390 px de largura) */
+.explorador .cartao:not(.on) { display: none; }
 .cartao .linha-dados { font-size: .9rem; color: var(--texto); margin: 2px 0 10px; }
 .cartao .distrib { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 4px; font-size: 12px; }
 .cartao .distrib li { display: grid; grid-template-columns: 14px 1fr auto; gap: 6px; align-items: center; }
