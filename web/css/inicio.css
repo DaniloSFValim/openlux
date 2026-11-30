@@ -15,8 +15,8 @@
 .inicio input[type=range] { flex: 1; min-width: 200px; accent-color: var(--luz); }
 .inicio output { color: var(--luz); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .inicio .classes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 16px; margin: 14px 0 0; padding: 0; list-style: none; }
-.inicio .classes li { display: flex; gap: 10px; align-items: center; white-space: nowrap; }
-.inicio .classes i { width: 20px; height: 20px; border-radius: 6px; flex: none; }
+.inicio .classes li { position: relative; padding-left: 30px; min-width: 0; line-height: 1.4; }
+.inicio .classes i { position: absolute; left: 0; top: .15em; width: 20px; height: 20px; border-radius: 6px; }
 .inicio .serie { width: 100%; height: auto; max-height: 260px; }
 .inicio .refs { font-size: .9rem; color: var(--suave); padding-left: 20px; }
 .inicio .refs a { color: var(--luz); }

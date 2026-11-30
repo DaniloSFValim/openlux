@@ -488,3 +488,15 @@ Verificação do site público `https://openlux.labdados.org` contra `main`:
 | Erros de JavaScript no console (excluindo avisos de CSP da injeção do Cloudflare) | nenhum |
 
 Limite da verificação: foi feita com Chromium headless, em desktop. A verificação em celular do site publicado não foi repetida nesta etapa; a largura do documento em 390 px foi medida na branch antes da publicação.
+
+## 19. Revisão de layout (Fase 3, 2026-11-30)
+
+Paleta mantida (decisão do responsável). Contraste verificado: texto claro, suave e de destaque sobre o fundo noturno passam no WCAG AA (mínimo de 4,5:1); os cartões de vidro não foram medidos.
+
+Auditoria em 390 px e 1280 px, nas 8 páginas publicadas: nenhuma com rolagem horizontal da página e nenhum erro de JavaScript no navegador.
+
+Correções:
+- **Página inicial (desktop):** a legenda de classes sobrepunha rótulos e o último rótulo de cada linha passava da borda. Os rótulos agora quebram dentro do item.
+- **Explorador (celular):** o menu horizontal continua rolável, mas a barra de rolagem estava oculta e "Dados abertos" ficava cortado sem indicação. A barra agora aparece.
+
+Não alterado: cores, tipografia, estrutura das páginas e textos.

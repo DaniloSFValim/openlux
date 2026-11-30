@@ -63,8 +63,7 @@ body.gaveta-fechada .abrir-gaveta { display: block; }
   .topo-exp { flex-direction: column; gap: 8px; padding: 10px 12px; }
   .topo-exp .titulo h1 { font-size: 1.05rem; margin: 0; }
   .topo-exp .titulo small { font-size: .68rem; }
-  .explorador .menu-paginas { flex-wrap: nowrap; overflow-x: auto; gap: 14px; font-size: .8rem; margin-top: 6px; padding-bottom: 4px; scrollbar-width: none; }
-  .explorador .menu-paginas::-webkit-scrollbar { display: none; }
+  .explorador .menu-paginas { flex-wrap: nowrap; overflow-x: auto; gap: 14px; font-size: .8rem; margin-top: 6px; padding-bottom: 6px; scrollbar-width: thin; }
   .legenda-exp { min-width: 0; width: 100%; max-width: 100%; font-size: 11px; padding: 8px 10px; }
   .legenda-exp ol { gap: 2px; }
   .nota-leg { display: none; }
