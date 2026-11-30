@@ -411,3 +411,24 @@ Esta seção resume o que está em `main` e o que depende de terceiros ou do res
 - **README:** atualizado com a página inicial atual, os mapas interativos e o estado das camadas. Capturas 15 a 17 feitas em 2026-11-28 a partir da versão atual.
 - **Hidrografia:** continua bloqueada. Os metadados da BHO da ANA retornam 403 ao acesso automatizado; a licença não foi verificada.
 - **MapBiomas em mapa:** continua bloqueado. O download de GeoTIFF segue suspenso no site do MapBiomas.
+
+## 15. Diagnóstico da Fase 1 do prompt de remodelação (2026-11-30)
+
+Escopo: verificação dos pontos apontados no prompt de remodelação, com evidência no repositório. A remodelação visual **não** foi iniciada. Uma referência visual comercial (print de uma ferramenta de análise de localização) foi recebida; não será copiada, conforme a diretriz do prompt contra interfaces que imitem produtos comerciais.
+
+| Ponto | Situação verificada | Estado |
+|---|---|---|
+| 4.1 Sensores | Interface e catálogo tratam NOAA-20 como primário e S-NPP como continuidade. Falta um quadro único por indicador, mapa e arquivo indicando o sensor usado | EM ANDAMENTO |
+| 4.2 Rephasing NOAA-20 (2024) | Alerta LAADS 199977 (manobra 20/03 a 06/04/2024): dados L1 do período em arquivo de teste; reprocessamento com aviso de possível efeito. Nenhuma análise de comparabilidade feita ainda | NÃO INICIADO |
+| 4.3 Metadados e citações | `web/data/downloads/metadata.json` é legado: título "S-NPP, RJ", cobertura 2012–2025, commit `2889bb9`. `web/dados.html` e `CITATION.cff` citam só VNP46A4; não há nenhuma citação de VJ146A4 (0 ocorrências) embora o NOAA-20 seja o sensor primário | BLOQUEADO para correção final (exige decisão sobre a versão citada e o DOI); correção documental pode ser feita antes |
+| 4.4 Diretórios públicos | Nenhum arquivo de revisão em `web/` (verificado por `git ls-files`). Pasta de revisão fora de `web/` | CONCLUÍDO (verificado) |
+| 4.5 Observatório ambiental | Texto do INEA dizia "nova tentativa agendada", mas a última tentativa (28/11) falhou e não há novo agendamento | CONCLUÍDO nesta fase (texto corrigido) |
+| 4.5 Unidades de conservação | Nomes conferidos no relatório oficial do CNUC para quatro UCs; documentação em `docs/LICENSING.md` seção 8 | CONCLUÍDO |
+| Referência visual comercial | Print recebido; não será imitado | REGISTRADO |
+
+### Fase 2 (próxima): pendências priorizadas
+
+1. Rephasing NOAA-20 de 2024: comparar contagens de observações válidas e radiância municipal em março–abril de 2024 com os meses vizinhos; decidir sobre ressalva nos gráficos. Não publicar conclusão sem essa análise.
+2. Metadados: atualizar `metadata.json` para descrever o conjunto efetivamente publicado (ou marcá-lo como legado), sem alterar DOI nem versão publicada.
+3. Citação: incluir referência ao VJ146A4 (NOAA-20) em `dados.html` e `CITATION.cff`, com DOI verificado na fonte, sem alterar DOIs existentes. Depende de confirmação do DOI do produto NOAA-20.
+4. Harmonização de sensores: documentar por indicador qual sensor é usado, com referência a DECISIONS §15.
