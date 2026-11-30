@@ -448,3 +448,22 @@ Levantamento feito no código e nas páginas publicadas. Não há harmonização
 2. A série S-NPP de 2012–2025 e a série NOAA-20 de 2018–2025 se sobrepõem em 2018–2025. Essa sobreposição é o material natural para uma comparação formal, a ser feita antes de qualquer afirmação sobre continuidade.
 3. Enquanto o rephasing de 2024 não for analisado (seção 16), não se deve afirmar comparabilidade temporal do NOAA-20 em 2024.
 4. A página inicial e o laboratório não misturam sensores. As páginas municipais misturam apenas na mesma figura, com aviso.
+
+## 18. Verificação pós-publicação (2026-11-30, commit `ba092b0`)
+
+Verificação do site público `https://openlux.labdados.org` contra `main`:
+
+| Verificação | Resultado |
+|---|---|
+| Arquivos publicados iguais aos do repositório (`tests/test_deploy_publicado.py`) | 256 passam, 0 falhas |
+| Página inicial: classes por ano | 6 classes carregadas |
+| Explorador: mapa municipal | 92 polígonos |
+| Laboratório: mapa de diferenças | 92 polígonos |
+| Observatório ambiental: áreas urbanizadas e UCs | 600 polígonos (92 municípios + 508 UCs) |
+| Dados abertos: mapa de localização | 92 polígonos |
+| Metodologia: mapa de localização | 92 polígonos |
+| Página municipal (Niterói): mapa interativo | 92 polígonos |
+| Qualidade | página carrega |
+| Erros de JavaScript no console (excluindo avisos de CSP da injeção do Cloudflare) | nenhum |
+
+Limite da verificação: foi feita com Chromium headless, em desktop. A verificação em celular do site publicado não foi repetida nesta etapa; a largura do documento em 390 px foi medida na branch antes da publicação.
