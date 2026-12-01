@@ -78,7 +78,7 @@
       style: (f) => estiloMun(f.properties.CD_MUN, ano),
       onEachFeature: (f, layer) => {
         const cd = f.properties.CD_MUN; municipios[cd] = layer;
-        layer.bindTooltip(() => `${nome(cd)}: ${fmt(D.municipios[cd].mean[ano], 2)}`, { sticky: true, direction: 'top', className: 'tt-exp' });
+        layer.bindTooltip(() => `${nome(cd)}: ${fmt(D.municipios[cd].mean[ano], 2)} nW·cm⁻²·sr⁻¹`, { sticky: true, direction: 'top', className: 'tt-exp' });
         layer.on('click', () => abrir(cd));
         layer.on('mouseover', () => layer.setStyle({ weight: 2.2, color: '#ffd166' }));
         layer.on('mouseout', () => layer.setStyle({ weight: .6, color: 'rgba(255,255,255,.22)' }));

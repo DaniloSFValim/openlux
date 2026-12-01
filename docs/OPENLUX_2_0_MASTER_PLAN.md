@@ -500,3 +500,9 @@ Correções:
 - **Explorador (celular):** o menu horizontal continua rolável, mas a barra de rolagem estava oculta e "Dados abertos" ficava cortado sem indicação. A barra agora aparece.
 
 Não alterado: cores, tipografia, estrutura das páginas e textos.
+
+## 20. Fases 2 e 3 do prompt mestre (2026-12-01)
+
+- **Fase 2, rephasing NOAA-20 (2024):** continua BLOQUEADA. O acesso ao arquivo do LAADS retorna redirecionamento para a página de licenças. A credencial salva no ambiente não é aplicada nesta sessão. Nenhuma análise foi feita nem publicada.
+- **Fase 3, explorador (opção a):** o tooltip do município passou a mostrar a unidade (nW·cm⁻²·sr⁻¹), como a legenda. Os demais textos didáticos ("Como ler o mapa") já existiam.
+- Testes do explorador, interação e consistência: 31 passam.
