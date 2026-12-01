@@ -514,3 +514,11 @@ Não alterado: cores, tipografia, estrutura das páginas e textos.
 - O raster bruto segue não publicado (`data/raw/`, fora do versionamento).
 - Registro da licença em `docs/LICENSING.md`.
 - Testes: 444 passam, 1 pulado. Página inicial sem erro em 390 px e 1280 px.
+
+## 22. Refino da página inicial (2026-12-01)
+
+- A imagem de abertura agora é recortada pelo contorno dos 92 municípios (antes era a caixa de busca, que incluía trechos de MG, ES e mar). A legenda corrigida diz "recortada pelo contorno dos 92 municípios".
+- Escala de 100 km, orientação norte e rótulos de seis cidades, com fonte maior para o tamanho de exibição.
+- Destaque acima da dobra com a média estadual publicada: 3,33 em 2018 e 3,93 em 2025 (+18%), lidos de `web/data/indicators_noaa20.json`. O texto reforça que é estimativa orbital.
+- Texto e imagem lado a lado a partir de 900 px; empilhados no celular.
+- Testes: 444 passam, 1 pulado. Sem erro de JavaScript e sem rolagem horizontal em 390 px e 1280 px.

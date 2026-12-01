@@ -13,6 +13,13 @@
     .then((D) => {
       const anos = D.meta.years, estado = D.state.mean, mun = Object.values(D.municipios);
 
+      // destaque: média estadual publicada, primeiro e último ano
+      const fmt2 = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const ini = estado[0], fim = estado[estado.length - 1];
+      $('dIni').textContent = fmt2(ini);
+      $('dFim').textContent = fmt2(fim);
+      $('dPct').textContent = (fim / ini >= 1 ? '+' : '') + Math.round((fim / ini - 1) * 100) + '%';
+
       // passo 4: contagem por classe no ano escolhido
       const ano = $('ano');
       function classes() {
