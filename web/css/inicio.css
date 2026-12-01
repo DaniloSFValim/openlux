@@ -20,7 +20,15 @@
 .inicio .serie { width: 100%; height: auto; max-height: 260px; }
 .inicio .refs { font-size: .9rem; color: var(--suave); padding-left: 20px; }
 .inicio .refs a { color: var(--luz); }
-.inicio .capa { margin: 22px 0 6px; }
+.inicio .destaque { font-size: 1.12rem; max-width: 720px; margin: 22px 0 0; padding-left: 14px; border-left: 3px solid var(--luz); }
+.inicio .destaque strong { color: var(--luz); }
+.inicio .capa { margin: 16px 0 6px; }
 .inicio .capa img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,.08); }
 .inicio .capa figcaption { color: var(--suave); font-size: .85rem; margin-top: 8px; max-width: 74ch; }
 .inicio .capa figcaption a { color: var(--luz); }
+
+.inicio .hero { display: block; }
+@media (min-width: 900px) {
+  .inicio .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: start; }
+  .inicio .hero .capa { margin-top: 62px; max-width: none; }
+}
