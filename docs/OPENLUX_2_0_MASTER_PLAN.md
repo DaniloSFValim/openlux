@@ -506,3 +506,11 @@ Não alterado: cores, tipografia, estrutura das páginas e textos.
 - **Fase 2, rephasing NOAA-20 (2024):** continua BLOQUEADA. O acesso ao arquivo do LAADS retorna redirecionamento para a página de licenças. A credencial salva no ambiente não é aplicada nesta sessão. Nenhuma análise foi feita nem publicada.
 - **Fase 3, explorador (opção a):** o tooltip do município passou a mostrar a unidade (nW·cm⁻²·sr⁻¹), como a legenda. Os demais textos didáticos ("Como ler o mapa") já existiam.
 - Testes do explorador, interação e consistência: 31 passam.
+
+## 21. Imagem de abertura derivada do Black Marble (2026-12-01)
+
+- Decisão do responsável: publicar a imagem como derivada, com citação do DOI `10.5067/VIIRS/VJ146A4.002`.
+- Gerada por `scripts/build_imagem_rio.py` a partir do composto anual VJ146A4 de 2025 (tile h13v11), recortada no estado do Rio de Janeiro e colorida com a paleta do site. Arquivo: `web/img/rio_noturno_2025.jpg`.
+- O raster bruto segue não publicado (`data/raw/`, fora do versionamento).
+- Registro da licença em `docs/LICENSING.md`.
+- Testes: 444 passam, 1 pulado. Página inicial sem erro em 390 px e 1280 px.
