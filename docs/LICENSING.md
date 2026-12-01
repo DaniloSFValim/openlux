@@ -56,6 +56,7 @@ A licença do código **não** se estende aos dados. Os dados têm termos própr
 | Dado | Termos | Consequência |
 |---|---|---|
 | Black Marble (NASA) | Política ESDIS da NASA (lida no texto oficial): dados de missões lideradas pela NASA sem marcação de restrição são CC0; citação solicitada. **Confirmado com ressalva** de enquadramento | Os arquivos brutos não são redistribuídos. `web/data/` contém **agregados municipais derivados**, com citação dos conjuntos de dados |
+| Imagem de abertura derivada do VJ146A4 (Black Marble) | Decisão do responsável (2026-12-01): publicar imagem derivada do raster, com citação do DOI `10.5067/VIIRS/VJ146A4.002`. Enquadramento: dados NASA sem restrição (CC0, com citação solicitada) | `web/img/rio_noturno_2025.jpg` gerada por `scripts/build_imagem_rio.py`. O raster bruto continua não publicado; a legenda da página inicial traz a citação |
 | Malha Municipal Digital 2024 (IBGE) | Licença compatível com CC BY 4.0 (Notas Metodológicas 01/2025), com crédito e isenção de responsabilidade | `web/data/municipios.geojson` é versão simplificada; exige crédito ao IBGE |
 | Censo 2022, SIDRA (IBGE) | Reuso permitido com citação da fonte (**conferido pelo autor** em 2026-11-19; texto não lido por ferramenta, pois as páginas do IBGE bloquearam o acesso automatizado) | A população por município em `web/data/` permanece, com citação do IBGE no README |
 | Atlas de Falchi et al. (2016) | CC BY-NC 4.0; não usado | Nunca incluir no repositório nem no Zenodo |
