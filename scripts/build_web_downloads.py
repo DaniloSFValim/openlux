@@ -171,7 +171,42 @@ def build_noaa20(src: Path = Path("web/data/indicators_noaa20.json"), out: Path 
                 t = (m.get("trends") or {}).get(win) or {}
                 row += [_num(t.get("slope")), _num(t.get("p_value")), _num(t.get("change_pct"))]
             w.writerow(row)
-    return {p.name: {"sha256": _sha256(p), "bytes": p.stat().st_size} for p in (serie, resumo)}
+    arquivos = {p.name: {"sha256": _sha256(p), "bytes": p.stat().st_size} for p in (serie, resumo)}
+    _escreve_metadata_noaa20(out, arquivos, data)
+    return arquivos
+
+
+CITACAO_NOAA20 = (
+    "Valim, D. (2026). OpenLux: indicadores de radiância noturna, NOAA-20 (VJ146A4). Dados de radiância: "
+    "VIIRS/JPSS1 Lunar BRDF-Adjusted Nighttime Lights Yearly L3 Global 15 arc second Linear Lat Lon Grid [Dataset], "
+    "NASA LAADS DAAC, https://doi.org/10.5067/VIIRS/VJ146A4.002. DOI obtido nos metadados do próprio arquivo "
+    "VJ146A4 (versão 002). Malha municipal: IBGE, Malha Municipal Digital 2024 (UF RJ). "
+    "População: IBGE, Censo Demográfico 2022, SIDRA tabela 4709, variável 93."
+)
+
+CAVEATS_NOAA20 = [
+    "Resultados não validados em campo. Estimativas baseadas em sensoriamento remoto; não são medições do brilho do céu.",
+    "Sensor primário desta interface: NOAA-20 (VJ146A4). A série S-NPP (VNP46A4) está em arquivo separado, sem harmonização estatística entre os sensores.",
+    "A manobra de rephasing do NOAA-20 (20/03 a 06/04/2024; alerta LAADS 199977) não foi analisada. A NASA avisou de possível efeito no reprocessamento; "
+    "não se deve afirmar comparabilidade temporal da série de 2024 sem essa análise.",
+    "A população é a do Censo 2022 em todos os anos (repartição simples). Não é exposição individual.",
+    "Os valores são agregados municipais; não há dados brutos de radiância por pixel neste arquivo.",
+]
+
+
+def _escreve_metadata_noaa20(out: Path, arquivos: dict, data: dict) -> None:
+    meta = {
+        "titulo": "OpenLux: indicadores municipais de radiância noturna (NOAA-20, VJ146A4, RJ)",
+        "versao_software": "0.1.0",
+        "produto": {"nome": "VJ146A4", "versao": "002", "doi": "10.5067/VIIRS/VJ146A4.002",
+                    "sensor": "NOAA-20 (VIIRS)", "fonte": "NASA LAADS DAAC"},
+        "cobertura": {"municipios": len(data["municipios"]), "anos": [data["meta"]["years"][0], data["meta"]["years"][-1]]},
+        "licenca": LICENSE_DATA,
+        "citacao": CITACAO_NOAA20,
+        "ressalvas": CAVEATS_NOAA20,
+        "arquivos": arquivos,
+    }
+    (out / "metadata_noaa20.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
