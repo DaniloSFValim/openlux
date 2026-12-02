@@ -306,6 +306,20 @@
       "execucao": null
     },
     {
+      "arquivo": "data/downloads/metadata_noaa20.json",
+      "bytes": 2300,
+      "sha256": "111467086d1c724e49f73a54d2c208fd2e08d53709e3ea306a4186a0851fae42",
+      "licenca": "CC-BY-4.0",
+      "titulo": "Metadados dos arquivos NOAA-20 (produto VJ146A4, licença, citação, ressalvas)",
+      "tipo": "JSON",
+      "fonte": "OpenLux",
+      "unidade": "não se aplica",
+      "periodo": "2018–2025",
+      "sistema_de_referencia": "não se aplica",
+      "situacao": "publicado",
+      "execucao": null
+    },
+    {
       "arquivo": "data/downloads/metadata.json",
       "bytes": 2659,
       "sha256": "5e6edea2c0b1f188f7fa6a801b12581979780bfda8c3e05c7152116a55e2252a",

@@ -522,3 +522,15 @@ Não alterado: cores, tipografia, estrutura das páginas e textos.
 - Destaque acima da dobra com a média estadual publicada: 3,33 em 2018 e 3,93 em 2025 (+18%), lidos de `web/data/indicators_noaa20.json`. O texto reforça que é estimativa orbital.
 - Texto e imagem lado a lado a partir de 900 px; empilhados no celular.
 - Testes: 444 passam, 1 pulado. Sem erro de JavaScript e sem rolagem horizontal em 390 px e 1280 px.
+
+## 23. Fase 5: harmonização dos metadados dos dados abertos (2026-12-02)
+
+Auditoria do catálogo (`web/data/downloads/catalogo.json`): 20 entradas, com SHA-256 e tamanhos conferidos, sem arquivo órfão, com licença, fonte e situação em todas. Licenças conferidas com `docs/LICENSING.md`.
+
+Lacuna encontrada: `metadata.json` descreve só o S-NPP e lista 2 dos 20 arquivos. Os 2 CSVs do NOAA-20 não tinham nenhum registro de citação, DOI do produto nem ressalvas próprias.
+
+Correção:
+- Novo `web/data/downloads/metadata_noaa20.json`, gerado por `scripts/build_web_downloads.py` (função `build_noaa20`). Traz o DOI do VJ146A4, a citação do produto, a licença e as ressalvas do NOAA-20, incluindo a manobra de rephasing de 20/03 a 06/04/2024 (alerta LAADS 199977), que ainda não foi analisada.
+- `metadata.json` do S-NPP não foi alterado: ele descreve a versão 0.1.0 publicada e seus DOIs.
+- `scripts/build_catalogo.py` registra o novo arquivo. Os CSVs regenerados são idênticos aos publicados.
+- Testes: 447 passam, 1 pulado. Cobrem SHA-256, DOI do produto, ressalva do rephasing e registro no catálogo.

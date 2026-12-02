@@ -72,3 +72,30 @@ def test_download_links_point_to_existing_files():
     html = (ROOT / "web" / "dados.html").read_text(encoding="utf-8")
     for href in re.findall(r'href="(data/downloads/[^"]+)" download', html):
         assert (ROOT / "web" / href).is_file(), href
+
+
+def _meta_noaa20():
+    return json.loads((DL / "metadata_noaa20.json").read_text(encoding="utf-8"))
+
+
+def test_noaa20_metadata_matches_the_files_and_the_product_doi():
+    meta = _meta_noaa20()
+    assert meta["produto"]["doi"] == "10.5067/VIIRS/VJ146A4.002"
+    assert meta["cobertura"]["anos"] == [2018, 2025]
+    for nome, info in meta["arquivos"].items():
+        dados = (DL / nome).read_bytes()
+        assert hashlib.sha256(dados).hexdigest() == info["sha256"]
+        assert len(dados) == info["bytes"]
+
+
+def test_noaa20_metadata_states_the_rephasing_caveat_and_the_citation():
+    meta = _meta_noaa20()
+    assert any("rephasing" in r and "199977" in r for r in meta["ressalvas"])
+    assert "10.5067/VIIRS/VJ146A4.002" in meta["citacao"]
+    # A citação do S-NPP não deve ser reaproveitada para os dados do NOAA-20
+    assert "VNP46A4" not in meta["citacao"]
+
+
+def test_noaa20_metadata_is_registered_in_the_catalog():
+    cat = json.loads((DL / "catalogo.json").read_text(encoding="utf-8"))["arquivos"]
+    assert any(a["arquivo"] == "data/downloads/metadata_noaa20.json" for a in cat)

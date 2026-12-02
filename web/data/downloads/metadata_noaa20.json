@@ -1,0 +1,42 @@
+{
+  "titulo": "OpenLux: indicadores municipais de radiância noturna (NOAA-20, VJ146A4, RJ)",
+  "versao_software": "0.1.0",
+  "produto": {
+    "nome": "VJ146A4",
+    "versao": "002",
+    "doi": "10.5067/VIIRS/VJ146A4.002",
+    "sensor": "NOAA-20 (VIIRS)",
+    "fonte": "NASA LAADS DAAC"
+  },
+  "cobertura": {
+    "municipios": 92,
+    "anos": [
+      2018,
+      2025
+    ]
+  },
+  "licenca": {
+    "id": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "status": "confirmada pelo autor em 2026-11-25",
+    "nota": "Dados derivados de NASA (política ESDIS, sem restrição) e IBGE (reuso com citação). CC BY 4.0 exige apenas a atribuição indicada em 'citacao'."
+  },
+  "citacao": "Valim, D. (2026). OpenLux: indicadores de radiância noturna, NOAA-20 (VJ146A4). Dados de radiância: VIIRS/JPSS1 Lunar BRDF-Adjusted Nighttime Lights Yearly L3 Global 15 arc second Linear Lat Lon Grid [Dataset], NASA LAADS DAAC, https://doi.org/10.5067/VIIRS/VJ146A4.002. DOI obtido nos metadados do próprio arquivo VJ146A4 (versão 002). Malha municipal: IBGE, Malha Municipal Digital 2024 (UF RJ). População: IBGE, Censo Demográfico 2022, SIDRA tabela 4709, variável 93.",
+  "ressalvas": [
+    "Resultados não validados em campo. Estimativas baseadas em sensoriamento remoto; não são medições do brilho do céu.",
+    "Sensor primário desta interface: NOAA-20 (VJ146A4). A série S-NPP (VNP46A4) está em arquivo separado, sem harmonização estatística entre os sensores.",
+    "A manobra de rephasing do NOAA-20 (20/03 a 06/04/2024; alerta LAADS 199977) não foi analisada. A NASA avisou de possível efeito no reprocessamento; não se deve afirmar comparabilidade temporal da série de 2024 sem essa análise.",
+    "A população é a do Censo 2022 em todos os anos (repartição simples). Não é exposição individual.",
+    "Os valores são agregados municipais; não há dados brutos de radiância por pixel neste arquivo."
+  ],
+  "arquivos": {
+    "openlux_municipios_noaa20_serie.csv": {
+      "sha256": "e137c5c6ab933bcfeaef893a9f69cb37e13c94ff05c66dddb1584900f3d4f16b",
+      "bytes": 51704
+    },
+    "openlux_municipios_noaa20_resumo.csv": {
+      "sha256": "766045be6ab24a3b36820250ad631dcfa095dffa5bcd3c02eea7ebeac0c2bda9",
+      "bytes": 5625
+    }
+  }
+}
