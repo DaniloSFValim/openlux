@@ -27,8 +27,8 @@
 .inicio .capa figcaption { color: var(--suave); font-size: .85rem; margin-top: 8px; max-width: 74ch; }
 .inicio .capa figcaption a { color: var(--luz); }
 
+/* Direção A: uma coluna. Frase do fenômeno, mapa logo abaixo, número do ano em seguida. */
 .inicio .hero { display: block; }
-@media (min-width: 900px) {
-  .inicio .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: start; }
-  .inicio .hero .capa { margin-top: 62px; max-width: none; }
-}
+.inicio .hero .lead { margin-top: 0; }
+.inicio .hero .capa { max-width: 920px; margin: 22px 0 0; }
+.inicio .hero .destaque { max-width: 920px; }
