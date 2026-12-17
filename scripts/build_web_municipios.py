@@ -151,7 +151,7 @@ CSS_PAG = """
 def cabecalho(prefixo):
     return f"""<header class="cabec"><div class="marca">OpenLux · Município</div>
 <nav class="menu-paginas" aria-label="Áreas do OpenLux">
-<a href="{prefixo}index.html">Observatório</a><a href="{prefixo}explorar.html">Explorador</a><a href="{prefixo}laboratorio.html">Laboratório</a><a href="{prefixo}ambiental.html">Observatório ambiental</a><a href="{prefixo}dados.html">Dados abertos</a><a href="{prefixo}metodologia.html">Metodologia</a>
+<a href="{prefixo}index.html">Início</a><a href="{prefixo}explorar.html">Mapa</a><a href="{prefixo}laboratorio.html">Análises</a><a href="{prefixo}dados.html">Dados e métodos</a>
 </nav></header>"""
 
 

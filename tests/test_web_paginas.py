@@ -138,14 +138,21 @@ def test_metodologia_states_field_validation_was_not_done(server, pg):
     assert pg.errors == []
 
 
-@pytest.mark.parametrize("pagina", ["index.html", "explorar.html", "laboratorio.html",
-                                    "ambiental.html", "dados.html", "metodologia.html"])
-def test_every_page_links_all_six_areas(server, pg, pagina):
+MENU_QUATRO = ["index.html", "explorar.html", "laboratorio.html", "dados.html"]
+# Item marcado como página atual em cada página: Análises cobre o Observatório ambiental;
+# Dados e métodos cobre a Metodologia.
+ATUAL_DO_MENU = {"index.html": "index.html", "explorar.html": "explorar.html",
+                 "laboratorio.html": "laboratorio.html", "ambiental.html": "laboratorio.html",
+                 "dados.html": "dados.html", "metodologia.html": "dados.html"}
+
+
+@pytest.mark.parametrize("pagina", list(ATUAL_DO_MENU))
+def test_every_page_links_the_four_areas(server, pg, pagina):
     pg.goto(server + "/" + pagina)
     hrefs = pg.eval_on_selector_all(".menu-paginas a", "els => els.map(e => e.getAttribute('href'))")
-    assert hrefs == ["index.html", "explorar.html", "laboratorio.html", "ambiental.html",
-                     "dados.html", "metodologia.html"], hrefs
-    assert pg.locator(f".menu-paginas a[href='{pagina}']").count() == 1
+    assert hrefs == MENU_QUATRO, hrefs
+    atual = pg.eval_on_selector_all(".menu-paginas a[aria-current='page']", "els => els.map(e => e.getAttribute('href'))")
+    assert atual == [ATUAL_DO_MENU[pagina]], atual
 
 
 @pytest.mark.parametrize("pagina", ["index.html", "explorar.html", "laboratorio.html",
